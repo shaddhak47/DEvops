@@ -1,0 +1,18 @@
+stages:
+  - name: install
+    commands:
+      - "echo 'Installing dependencies...'"
+      - "echo 'pip install -r requirements.txt'"
+  - name: lint
+    commands:
+      - "echo 'Running flake8...'"
+    depends: [install]
+  - name: test
+    commands:
+      - "echo 'Running pytest...'"
+      - "echo 'All tests passed'"
+    depends: [lint]
+  - name: build
+    commands:
+      - "echo 'Building docker image acme/frontend:latest'"
+    depends: [test]
